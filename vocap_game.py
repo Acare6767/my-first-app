@@ -31,8 +31,6 @@ def reset_game():
 # 📌 ฟังก์ชัน MessageBox (Dialog)
 @st.dialog("📊 สรุปผลการเล่นเกม")
 def show_result_dialog(answers):
-    name = st.session_state.get("player_name", "").strip()
-    st.subheader(f"👤 ผู้เล่น: {name or 'ไม่ระบุชื่อ'}")
     score = 0
 
     for number, (user_answer, (_, correct)) in enumerate(zip(answers, questions), start=1):
@@ -51,9 +49,6 @@ def show_result_dialog(answers):
     else:
         st.error("💀 You lose!")
 
-
-# ช่องใส่ชื่อผู้เล่น
-st.text_input("👤 ชื่อผู้เล่น", key="player_name")
 
 # 1. ปุ่มเริ่มเล่นเกม
 st.button("🎮 เริ่มเล่นเกม", on_click=reset_game)
